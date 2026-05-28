@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Customer</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            background-color: #007bff;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-weight: bold;
+        }
+
+        .navbar-brand:hover {
+            color: #cce5ff;
+        }
+
+        .search-container {
+            margin-top: 50px;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-custom {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-custom:hover {
+            background-color: #0056b3;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    
+    <nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="home.jsp">Bank Management System</a>
+        <div>
+        <a class= "btn btn-light" href="home.jsp">Home</a>
+<!--         <button class="btn btn-danger ms-auto" onclick="window.location.href='LogoutServlet'">Logout</button>
+ -->        </div>
+        
+    </div>
+</nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 search-container">
+                <h2 class="text-center mb-4">Search Customer</h2>
+                <form id="searchForm" method="post" "novalidate>
+                    <div class="mb-3">
+                        <label for="ssnId" class="form-label">Enter SSN ID</label>
+                        <input type="text" class="form-control" id="ssnId" placeholder="Enter SSN ID (10 digits)"
+                            required>
+                        <div class="error-message" id="ssnIdError"></div>
+                    </div>
+                    <div class="text-center">
+                        <button type="button" class="btn btn-custom w-100" onclick="searchCustomer()">Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="mt-5" id="searchResult" style="display: none;">
+            <h3 class="text-center mb-4">Customer Details</h3>
+            <div class="card">
+                <div class="card-body">
+                    <p><strong>SSN ID:</strong> <span id="customerSsnId"></span></p>
+                    <p><strong>Name:</strong> <span id="customerName"></span></p>
+                    <p><strong>Email:</strong> <span id="customerEmail"></span></p>
+                    <div class="text-center mt-3">
+                        <button class="btn btn-success" id="modifyBtn" onclick="redirectToModify()">Modify</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script>
+        function searchCustomer() {
+            const ssnId = document.getElementById('ssnId').value.trim();
+            const ssnIdError = document.getElementById('ssnIdError');
+            const searchResult = document.getElementById('searchResult');
+
+            if (!/^\d{10}$/.test(ssnId)) {
+                ssnIdError.textContent = 'SSN ID must be 10 digits.';
+                return;
+            } else {
+                ssnIdError.textContent = '';
+            }
+
+            fetch(`/getCustomer?ssnId=${ssnId}`)
+                .then((response) => response.json())
+                .then((data) => {
+                    if (data.success) {
+                        document.getElementById('customerSsnId').textContent = data.customer.ssnId;
+                        document.getElementById('customerName').textContent = data.customer.name;
+                        document.getElementById('customerEmail').textContent = data.customer.email;
+
+                        searchResult.style.display = 'block';
+
+                        document.getElementById('modifyBtn').setAttribute('data-ssnid', ssnId);
+                    } else {
+                        alert('Customer not found.');
+                        searchResult.style.display = 'none';
+                    }
+                })
+                .catch((error) => console.error('Error:', error));
+        }
+
+        function redirectToModify() {
+            const ssnId = document.getElementById('modifyBtn').getAttribute('data-ssnid');
+            window.location.href = `/modifyCustomer?ssnId=${ssnId}`;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+drop table Customers;
+CREATE TABLE employees (
+    id INT GENERATED always as identity(start with 100,increment by 1) PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    contact_number VARCHAR(10) NOT NULL,
+    address VARCHAR(255)
+);
+
+
+select * from Customers;
+USE MyDB;
+CREATE TABLE Customers (
+     id INT GENERATED always as identity(start with 1000,increment by 1) PRIMARY KEY,
+    ssn_id VARCHAR(12) NOT NULL UNIQUE,
+    name VARCHAR(50) NOT NULL,
+    account_number VARCHAR(15) NOT NULL UNIQUE,
+    ifsc_code VARCHAR(11) NOT NULL,
+    account_balance DECIMAL(10, 2) NOT NULL,
+    aadhaar_number VARCHAR(12) NOT NULL UNIQUE,
+    pan_card VARCHAR(10) NOT NULL UNIQUE,
+    dob DATE NOT NULL,
+    gender VARCHAR(10) NOT NULL CHECK (gender IN ('Male', 'Female', 'Other')),
+    marital_status VARCHAR(10) NOT NULL CHECK (marital_status IN ('Single', 'Married', 'Divorced')),
+    email VARCHAR(100) NOT NULL UNIQUE,
+    contact_number VARCHAR(10) NOT NULL,
+    address VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE Customers (
+     id INT GENERATED always as identity(start with 1000,increment by 1) PRIMARY KEY,
+    ssn_id BIGINT NOT NULL UNIQUE,
+    name VARCHAR(50) NOT NULL,
+    account_number VARCHAR(15) NOT NULL UNIQUE,
+    ifsc_code VARCHAR(11) NOT NULL,
+    account_balance DECIMAL(10, 2) NOT NULL,
+    aadhaar_number VARCHAR(12) NOT NULL UNIQUE,
+    pan_card VARCHAR(10) NOT NULL UNIQUE,
+    dob DATE NOT NULL,
+    gender VARCHAR(10) NOT NULL CHECK (gender IN ('Male', 'Female', 'Other')),
+    marital_status VARCHAR(10) NOT NULL CHECK (marital_status IN ('Single', 'Married', 'Divorced')),
+    email VARCHAR(100) NOT NULL UNIQUE,
+    contact_number VARCHAR(10) NOT NULL,
+    address VARCHAR(255) NOT NULL
+);

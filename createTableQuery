@@ -1,0 +1,11 @@
+CREATE TABLE employees (
+    id INT GENERATED always as identity(start with 100,increment by 1) PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    contact_number VARCHAR(10) NOT NULL,
+    address VARCHAR(255)
+)
+
+select * from employees;

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Registration</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: rgb(25, 15, 181);
+            background: linear-gradient(90deg, rgba(25, 15, 181, 1) 0%, rgba(9, 9, 121, 1) 40%, rgba(0, 86, 255, 1) 100%);
+            color: #fff;
+        }
+
+        .form-container {
+            border-radius: 1rem;
+            background: #fff;
+            color: #000;
+            padding: 2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+
+        .btn-primary:hover {
+            background-color: #5a6268;
+            border-color: #545b62;
+        }
+
+        .login-img {
+            border-radius: 1rem 0 0 1rem;
+            object-fit: cover;
+            height: 100%;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.9rem;
+        }
+
+        .success-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1050;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 12px;
+            padding: 20px 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="home.jsp">Bank Management System</a>
+        <div>
+        <a class= "btn btn-light" href="home.jsp">Home</a>
+       <!--  <button class="btn btn-danger ms-auto" onclick="window.location.href='LogoutServlet'">Logout</button> -->
+        </div>
+        
+    </div>
+</nav>
+    <section class="vh-100">
+        <div class="container py-5 h-100">
+            <div class="row d-flex justify-content-center align-items-center h-100">
+                <div class="col col-xl-10">
+                    <div class="card form-container">
+                        <div class="row g-0">
+                            <div class="col-md-6 col-lg-5 d-none d-md-block">
+                                <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/img1.webp"
+                                    alt="Registration form" class="img-fluid login-img" />
+                            </div>
+                            <div class="col-md-6 col-lg-7 d-flex align-items-center">
+                                <div class="card-body p-4 p-lg-5 text-black">
+                                    <h2 class="form-title">Customer Registration</h2>
+                                    <form id="customerForm" novalidate method="post" action="registerCustomer">
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <label for="ssnId" class="form-label">Customer SSN ID</label>
+                                                <input type="text" class="form-control" id="ssnId" maxlength="12"
+                                                    placeholder="Enter SSN ID (10 digits)" name="ssnId" required>
+                                                <div class="error-message" id="ssnIdError"></div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="customerName" class="form-label">Customer Name</label>
+                                                <input type="text" name="name" class="form-control" id="customerName"
+                                                    maxlength="50" placeholder="Enter Customer Name">
+                                                <div class="error-message" id="customerNameError"></div>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <label for="accountNumber" class="form-label">Account Number</label>
+                                                <input type="text" name="accountNumber" class="form-control"
+                                                    id="accountNumber" maxlength="15" placeholder="Enter Account Number">
+                                                <div class="error-message" id="accountNumberError"></div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="ifscCode" class="form-label">IFSC Code</label>
+                                                <input type="text" name="ifscCode" class="form-control" id="ifscCode"
+                                                    maxlength="11" placeholder="Enter IFSC Code" required>
+                                                <div class="error-message" id="ifscCodeError"></div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="accountBalance" class="form-label">Account Balance</label>
+                                            <input type="text" name="accountBalance" id="accountBalance"
+                                                class="form-control" placeholder="Enter Account Balance in Rupees"
+                                                required>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <label for="aadhaarNumber" class="form-label">Aadhaar Card No</label>
+                                                <input type="text" name="aadhaarNumber" class="form-control"
+                                                    id="aadhaarNumber" maxlength="12"
+                                                    placeholder="Enter Aadhaar Card Number" required>
+                                                <div class="error-message" id="aadhaarNumberError"></div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="panCard" class="form-label">PAN Card No</label>
+                                                <input type="text" name="panCard" class="form-control" id="panCard"
+                                                    maxlength="10" placeholder="Enter PAN Card Number" required>
+                                                <div class="error-message" id="panCardError"></div>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <label for="dob" class="form-label">Date of Birth</label>
+                                                <input type="date" name="dob" class="form-control" id="dob" required>
+                                                <div class="error-message" id="dobError"></div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="gender" class="form-label">Gender</label>
+                                                <select class="form-select" name="gender" id="gender" required>
+                                                    <option value="" disabled selected>Select Gender</option>
+                                                    <option value="Male">Male</option>
+                                                    <option value="Female">Female</option>
+                                                    <option value="Other">Other</option>
+                                                </select>
+                                                <div class="error-message" id="genderError"></div>
+                                            </div>
+                                        </div>
+                                        <div class="text-center">
+                                            <button type="button" class="btn btn-primary w-100"
+                                                onclick="validateForm()">Register</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+   <script>
+    function validateForm() {
+        let isValid = true;
+
+        // Helper function to validate fields
+        const validateField = (field, condition, errorMessage) => {
+            const errorElement = document.getElementById(`${field.id}Error`);
+            if (condition) {
+                field.classList.remove('is-invalid');
+                errorElement.textContent = '';
+            } else {
+                field.classList.add('is-invalid');
+                errorElement.textContent = errorMessage;
+                isValid = false;
+            }
+        };
+
+        // Phone number validation helper
+        const validatePhoneNumber = (value) => {
+            const allSame = /^(\d)\1{9}$/; // All digits the same
+            const startsWithZero = /^0/; // Starts with 0
+            return !allSame.test(value) && !startsWithZero.test(value);
+        };
+
+        // SSN ID Validation (12 digits)
+        const ssnId = document.getElementById('ssnId');
+        validateField(ssnId, /^\d{10}$/.test(ssnId.value), 'SSN ID must be 10 digits.');
+
+        // Customer Name Validation (only letters and spaces)
+        const customerName = document.getElementById('customerName');
+        validateField(customerName, /^[a-zA-Z\s]+$/.test(customerName.value) && customerName.value.trim() !== '', 'Name must contain only alphabets and spaces.');
+
+        // Account Number Validation (10-15 digits)
+        const accountNumber = document.getElementById('accountNumber');
+        validateField(accountNumber, /^\d{10,15}$/.test(accountNumber.value), 'Account Number must be 10 to 15 digits.');
+
+        // IFSC Code Validation (e.g., XXXX0YYYYYY)
+        const ifscCode = document.getElementById('ifscCode');
+        validateField(ifscCode, /^[A-Za-z]{4}\d{1}[A-Za-z0-9]{6}$/.test(ifscCode.value), 'Enter a valid IFSC Code.');
+
+        // Aadhaar Number Validation (12 digits)
+        const aadhaarNumber = document.getElementById('aadhaarNumber');
+        validateField(aadhaarNumber, /^\d{12}$/.test(aadhaarNumber.value), 'Aadhaar Number must be 12 digits.');
+
+        // PAN Card Validation (ABCDE1234F)
+        const panCard = document.getElementById('panCard');
+        validateField(panCard, /^[A-Z]{5}\d{4}[A-Z]{1}$/.test(panCard.value), 'Enter a valid PAN Card number.');
+
+        // Date of Birth Validation (must be in the past)
+        const dob = document.getElementById('dob');
+        validateField(dob, dob.value !== '' && new Date(dob.value) < new Date(), 'Date of Birth must be in the past.');
+
+        // Gender Validation
+        const gender = document.getElementById('gender');
+        validateField(gender, gender.value !== '', 'Please select a gender.');
+
+        // Marital Status Validation
+        const maritalStatus = document.getElementById('maritalStatus');
+        validateField(maritalStatus, maritalStatus.value !== '', 'Please select a marital status.');
+
+        // Email Validation
+        const email = document.getElementById('email');
+        validateField(email, /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email.value), 'Enter a valid email address.');
+
+        // Contact Number Validation (10 digits, not starting with 0, not all same digits)
+        const contactNumber = document.getElementById('contactNumber');
+        validateField(contactNumber, /^\d{10}$/.test(contactNumber.value) && validatePhoneNumber(contactNumber.value), 'Enter a valid 10-digit contact number that doesn\'t start with 0 or have all digits the same.');
+
+        // Address Validation
+        const address = document.getElementById('address');
+        validateField(address, address.value.trim() !== '', 'Address cannot be empty.');
+
+        // If all validations pass
+        if (isValid) {
+            const formData = {
+                ssnId: ssnId.value,
+                name: customerName.value,
+                accountNumber: accountNumber.value,
+                ifscCode: ifscCode.value,
+                accountBalance: document.getElementById('accountBalance').value,
+                aadhaarNumber: aadhaarNumber.value,
+                panCard: panCard.value,
+                dob: dob.value,
+                gender: gender.value,
+                maritalStatus: maritalStatus.value,
+                email: email.value,
+                contactNumber: contactNumber.value,
+                address: address.value,
+            };
+
+            // Send AJAX request
+            fetch('registerCustomer', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(formData),
+            })
+                .then((response) => response.json())
+                .then((data) => {
+                    if (data.success) {
+                        // Show success popup
+                        const successPopup = document.getElementById('successPopup');
+                        successPopup.innerHTML = `
+                            <h5>Registration Successful</h5>
+                            <p><strong>SSN ID:</strong> ${formData.ssnId}</p>
+                            <p><strong>Name:</strong> ${formData.name}</p>
+                            <p><strong>Email:</strong> ${formData.email}</p>
+                        `;
+                        successPopup.style.display = 'block';
+
+                        setTimeout(() => {
+                            successPopup.style.display = 'none';
+                        }, 3000);
+
+                        document.getElementById('customerForm').reset();
+                    } else {
+                        alert(data.message || 'Registration failed. Please try again.');
+                    }
+                })
+                .catch((error) => console.error('Error:', error));
+        }
+    }
+</script>
+
+</body>
+
+</html>
