@@ -53,7 +53,7 @@ The database location is hard-coded. Search the project for `D:\\Users\\2733044\
 
 ### 3. Create the tables
 
-Derby creates the database on first connection, but not the tables. Download the [Derby 10.14.2.0 binary distribution](https://db.apache.org/derby/releases/release-10.14.2.0.html), start its `ij` tool, and connect using the same path:
+Derby creates the database on first connection, but not the tables. Download the [Derby 10.14.2.0 binary distribution](https://db.apache.org/derby/derby_downloads.html), start its `ij` tool, and connect using the same path:
 
 ```sql
 CONNECT 'jdbc:derby:/Users/you/MyDB;create=true';
