@@ -1,6 +1,21 @@
 # Bank Management System
 
+![Java 8](https://img.shields.io/badge/Java-8-orange)
+![Servlet 3.1](https://img.shields.io/badge/Servlet-3.1-blue)
+![Tomcat 9](https://img.shields.io/badge/Tomcat-9-yellow)
+![Apache Derby 10.14](https://img.shields.io/badge/Apache%20Derby-10.14-green)
+
 A Java web application for running basic bank operations: registering customers and employees, processing deposits and withdrawals, and managing loan requests. It is built with servlets and JSP, and stores its data in an embedded Apache Derby database.
+
+## Contents
+
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Setup](#setup)
+- [First login](#first-login)
+- [Project structure](#project-structure)
+- [Endpoints](#endpoints)
+- [Known limitations](#known-limitations)
 
 ## Features
 
@@ -131,6 +146,29 @@ WebContent/media/      Images
 WebContent/WEB-INF/    web.xml and the Derby JAR
 doc/                   Generated Javadoc
 ```
+
+## Endpoints
+
+Paths are relative to `/BankManagement`.
+
+| Area | Path | Purpose |
+| --- | --- | --- |
+| Login | `/ManagerLoginServlet` | Log in as manager |
+| | `/LoginServlet` | Log in as employee |
+| | `/LogoutServlet` | End the session |
+| Employees | `/registerEmployee` | Register an employee |
+| Customers | `/registerCustomer` | Register a customer |
+| | `/SearchCustomerServlet` | Find a customer to update |
+| | `/UpdateCustomerServlet` | Save customer changes |
+| | `/SearchDeleteCustomer` | Find a customer to delete |
+| | `/DeleteCustomer` | Delete a customer |
+| Transactions | `/TransactionServlet` | Credit or debit an account |
+| | `/CustomerValidationServlet` | Check a customer's SSN ID and date of birth, then load their transactions |
+| Loans | `/LoanRequestServlet` | Create a loan request |
+| | `/SearchLoanUpdate` | Find a loan request to update |
+| | `/updateLoanServlet` | Save loan request changes |
+| | `/SearchLoanDelete` | Find a loan request to delete |
+| | `/deleteLoanServlet` | Delete a loan request |
 
 ## Known limitations
 
